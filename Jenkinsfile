@@ -5,6 +5,7 @@ pipeline {
     environment {
         IMAGE_NAME = "tiendasegura"
         CONTAINER_NAME = "tiendasegura-app"
+        PATH = "C:\\Users\\joseb\\AppData\\Local\\Programs\\Python\\Python313;C:\\Users\\joseb\\AppData\\Local\\Programs\\Python\\Python313\\Scripts;C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
     }
 
     stages {
