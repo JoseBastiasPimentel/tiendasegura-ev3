@@ -35,7 +35,7 @@ pipeline {
                 bat '''
                 docker rm -f %CONTAINER_NAME% 2>nul || exit 0
                 docker run -d --name %CONTAINER_NAME% -p 5001:5000 %IMAGE_NAME%:latest
-                timeout /t 5 /nobreak >nul
+                ping -n 6 127.0.0.1 >nul
                 '''
             }
         }
