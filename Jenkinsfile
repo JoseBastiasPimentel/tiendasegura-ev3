@@ -5,7 +5,7 @@ pipeline {
     environment {
         IMAGE_NAME = "tiendasegura"
         CONTAINER_NAME = "tiendasegura-app"
-        PATH = "C:\\Users\\joseb\\AppData\\Local\\Programs\\Python\\Python313;C:\\Users\\joseb\\AppData\\Local\\Programs\\Python\\Python313\\Scripts;C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
+        PATH = "C:\\Users\\joseb\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
@@ -18,8 +18,7 @@ pipeline {
         stage('SAST - Bandit') {
             steps {
                 bat '''
-                python -m pip install --quiet bandit
-                bandit -r app.py -f txt -o bandit-report.txt || exit 0
+                docker run --rm -v "%WORKSPACE%:/src" python:3.11-slim sh -c "pip install -q bandit && bandit -r /src/app.py -f txt -o /src/bandit-report.txt" || exit 0
                 type bandit-report.txt
                 '''
             }
